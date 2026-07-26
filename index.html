@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmett Works Construction | Heavy Equipment Hire &amp; Material Supply Harare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pine-green: #24422E;       /* Deep Forest Pine Green */
+  --pine-dark: #122217;        /* Dark Moss Base */
+  --sand-gold: #B59469;        /* Warm African Sand Gold */
+  --dark-slate: #131714;       /* High-Contrast Charcoal Dark */
+  --off-white: #FAF9F6;        /* Clean Matte Canvas White */
+  --card-bg: #FFFFFF;
+  --muted: #5F6A62;            /* Sage Gray Muted Text */
+  --line: #E2E6E2;             /* Custom Structural Sage Lines */
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --font-serif: 'Sora', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --shadow: 0 4px 20px rgba(36, 66, 46, 0.04);
+  --shadow-lg: 0 15px 40px rgba(36, 66, 46, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--dark-slate);
+  background-color: var(--off-white);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-serif); }
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
+::selection { background: var(--pine-green); color: #fff; }
+
+/* ============ TOPBAR ============ */
+.topbar {
+  background: var(--pine-green);
+  color: #fff;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.topbar .tb-left { display: flex; gap: 24px; color: rgba(255, 255, 255, 0.9); }
+.topbar .tb-left span { display: flex; align-items: center; gap: 6px; }
+.topbar a { color: #fff; font-weight: 600; transition: var(--transition); }
+.topbar a:hover { color: var(--sand-gold); }
+
+/* ============ HEADER ============ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(250, 249, 246, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5%;
+  transition: var(--transition);
+}
+header.scrolled {
+  box-shadow: var(--shadow);
+  padding: 12px 5%;
+  background: rgba(250, 249, 246, 0.96);
+}
+
+.logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo-vector {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+.logo-vector svg { width: 100%; height: 100%; }
+.logo-text { display: flex; flex-direction: column; }
+.logo-title {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 1.45rem;
+  color: var(--pine-green);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.logo-title span { color: var(--sand-gold); }
+.logo-tagline {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--grey);
+  text-transform: uppercase;
+  margin-top: 4px;
+  border-top: 1.5px solid var(--line);
+  padding-top: 2px;
+}
+
+nav ul { display: flex; gap: 28px; align-items: center; list-style: none; }
+nav a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--dark-slate);
+  opacity: 0.75;
+  position: relative;
+  padding-bottom: 4px;
+  transition: var(--transition);
+}
+nav a:hover, nav a.active { opacity: 1; color: var(--pine-green); }
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--pine-green);
+  transition: width .25s;
+}
+nav a:hover::after, nav a.active::after { width: 100%; }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.btn-header {
+  background: var(--pine-green);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+.btn-header:hover {
+  transform: translateY(-2px);
+  background: var(--pine-dark);
+  box-shadow: var(--shadow-lg);
+}
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--pine-green);
+  cursor: pointer;
+}
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  top: 74px;
+  background: #fff;
+  z-index: 190;
+  display: none;
+  flex-direction: column;
+  padding: 20px 6%;
+  box-shadow: var(--shadow-lg);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 16px 4px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--pine-green);
+  transition: var(--transition);
+}
+.mobile-menu a:hover { color: var(--sand-gold); }
+
+/* ============ HERO SECTION ============ */
+.hero {
+  background: linear-gradient(180deg, #fff 0%, #F3F1EC 100%);
+  padding: 110px 5% 90px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--pine-green);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.hero-badge .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sand-gold);
+  position: relative;
+}
+.hero-badge .pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--sand-gold);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--pine-green);
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.hero h1 .accent { color: var(--sand-gold); }
+.hero-sub {
+  color: var(--grey);
+  font-size: 1.12rem;
+  line-height: 1.7;
+  max-width: 580px;
+  margin-bottom: 36px;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.hero-image-box {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4 / 3.4;
+  border: 4px solid #fff;
+}
+.hero-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+/* ============ SECTION GLOBAL ============ */
+section { padding: 100px 5%; border-bottom: 1px solid var(--line); }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  background: #EFF3EF;
+  color: var(--pine-green);
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--pine-green);
+  letter-spacing: -0.02em;
+}
+.section-title .accent { color: var(--sand-gold); }
+.section-desc { color: var(--grey); margin-top: 14px; font-size: 1.05rem; line-height: 1.65; }
+
+/* ============ SPECIALTIES / HEAVY FLEET RANGE ============ */
+.fleet { background: var(--off-white); }
+.fleet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.fleet-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 34px 28px;
+  border: 1px solid var(--line);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: var(--shadow);
+}
+.fleet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--sand-gold);
+}
+.fleet-ico {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  background: #F1F5F1;
+  color: var(--pine-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.fleet-ico svg { width: 28px; height: 28px; stroke-width: 1.8; }
+.fleet-card:hover .fleet-ico { background: var(--pine-green); color: #fff; }
+.fleet-title { font-weight: 800; font-size: 1.2rem; color: var(--pine-green); letter-spacing: -0.01em; }
+.fleet-body { color: var(--grey); font-size: 0.92rem; line-height: 1.65; }
+.fleet-specs-box {
+  background: var(--off-white);
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--pine-green);
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+}
+.fleet-action {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sand-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-align: left;
+  margin-top: auto;
+  transition: var(--transition);
+}
+.fleet-action:hover { color: var(--pine-green); }
+.fleet-action svg { transition: var(--transition); }
+.fleet-action:hover svg { transform: translateX(4px); }
+
+/* ============ MATERIALS SOURCE SECTION ============ */
+.materials { background: #fff; }
+.materials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.material-card {
+  background: var(--off-white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 34px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: var(--transition);
+}
+.material-card:hover { border-color: var(--sand-gold); box-shadow: var(--shadow); }
+.material-icon {
+  width: 48px;
+  height: 48px;
+  background: #FAF9F6;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--pine-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.material-icon svg { width: 24px; height: 24px; }
+.material-details h4 { font-size: 1.15rem; font-weight: 800; color: var(--pine-green); margin-bottom: 6px; }
+.material-details p { font-size: 0.92rem; color: var(--grey); line-height: 1.6; }
+
+/* ============ INTERACTIVE MATERIAL LOAD ESTIMATOR ============ */
+.estimator { background: var(--off-white); }
+.estimator-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 50px; align-items: start; }
+.estimator-form {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+.estimator-form h3 { font-size: 1.4rem; font-weight: 800; color: var(--pine-green); margin-bottom: 6px; }
+.estimator-sub { color: var(--grey); font-size: 0.88rem; margin-bottom: 24px; }
+
+.estimator-field { margin-bottom: 20px; }
+.estimator-field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--pine-green);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.est-select, .est-input {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  padding: 13px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  background: var(--off-white);
+  color: var(--pine-green);
+  outline: none;
+  transition: var(--transition);
+}
+.est-select:focus, .est-input:focus { border-color: var(--sand-gold); }
+
+.est-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.estimator-output {
+  background: var(--pine-green);
+  color: #fff;
+  border-radius: 8px;
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+  position: sticky;
+  top: 120px;
+}
+.estimator-output h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding-bottom: 12px;
+}
+.estimator-stat { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 0.95rem; }
+.estimator-label { color: rgba(255,255,255,0.7); }
+.estimator-val { font-weight: 700; }
+.spec-brief-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 20px;
+  margin: 20px 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.95);
+}
+.estimator-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ============ CORPORATE REGISTRATION & COMPLIANCE SECTION ============ */
+.compliance { background: #fff; }
+.comp-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 50px; align-items: center; }
+.comp-badge-card {
+  background: var(--pine-green);
+  color: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.comp-header { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 800; color: var(--sand-gold); margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 10px; }
+.comp-list { list-style: none; }
+.comp-item { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+.comp-item:last-child { margin-bottom: 0; }
+.comp-icon-indicator { width: 10px; height: 10px; background: var(--sand-gold); border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+.comp-text-block h5 { font-size: 1.02rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.comp-text-block p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.7); }
+
+/* ============ TESTIMONIALS ============ */
+.testimonials { background: var(--off-white); }
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.test-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 34px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.test-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--sand-gold); }
+.test-stars { color: var(--sand-gold); font-size: 0.95rem; letter-spacing: 2px; margin-bottom: 18px; }
+.test-text { font-size: 0.98rem; line-height: 1.75; color: var(--pine-green); margin-bottom: 20px; font-style: italic; font-weight: 500; }
+.test-name { font-weight: 800; font-size: 0.88rem; color: var(--sand-gold); text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ============ FAQ SECTION ============ */
+.faq { background: #fff; }
+.faq-list { max-width: 820px; margin: 0 auto; }
+.faq-item { background: var(--off-white); border-radius: 6px; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--line); transition: var(--transition); }
+.faq-item:hover { border-color: var(--sand-gold); }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; cursor: pointer; font-weight: 700; font-size: 1.05rem; color: var(--pine-green); letter-spacing: -0.01em; }
+.faq-plus { color: var(--sand-gold); font-size: 1.4rem; transition: transform .3s ease; flex-shrink: 0; margin-left: 16px; }
+.faq-item.open .faq-plus { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.faq-item.open .faq-a { max-height: 220px; }
+.faq-a p { padding: 0 28px 24px; color: var(--grey); font-size: 0.92rem; line-height: 1.7; }
+
+/* ============ QUOTATION REQUEST SECTION ============ */
+.quote { background: #F5F4EE; }
+.quote-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+.quote-grid h2 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.15; color: var(--pine-green); letter-spacing: -0.02em; }
+.quote-grid h2 .accent { color: var(--sand-gold); }
+.quote-grid p { color: var(--grey); margin-top: 16px; max-width: 460px; line-height: 1.65; font-size: 1.05rem; }
+.quote-perks { list-style: none; margin-top: 24px; }
+.quote-perks li { display: flex; align-items: center; gap: 12px; color: var(--pine-green); font-size: 0.95rem; font-weight: 700; padding: 10px 0; }
+.quote-perks svg { color: var(--sand-gold); flex-shrink: 0; }
+
+.quote-form { background: #fff; border-radius: 12px; padding: 40px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+.quote-form h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; color: var(--pine-green); letter-spacing: -0.01em; }
+.qf-sub { color: var(--grey); font-size: 0.88rem; margin-bottom: 24px; }
+.qf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.qf-field { margin-bottom: 14px; }
+.qf-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--pine-green); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.qf-field input, .qf-field select, .qf-field textarea { width: 100%; border: 1.5px solid var(--line); border-radius: 4px; padding: 13px 14px; font-family: var(--font-sans); font-size: 0.92rem; background: var(--off-white); transition: var(--transition); color: var(--pine-green); }
+.qf-field input:focus, .qf-field select:focus, .qf-field textarea:focus { outline: none; border-color: var(--sand-gold); background: #fff; }
+.qf-field .err-msg { color: var(--crimson); font-size: 0.75rem; margin-top: 6px; display: none; font-weight: 600; }
+.qf-field.invalid input, .qf-field.invalid select, .qf-field.invalid textarea { border-color: var(--crimson); background: #FFF5F5; }
+.qf-field.invalid .err-msg { display: block; }
+.qf-submit { width: 100%; background: var(--pine-green); color: #fff; border: none; padding: 16px; border-radius: 4px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 12px; transition: var(--transition); box-shadow: var(--shadow); }
+.qf-submit:hover { background: var(--pine-dark); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.qf-note { text-align: center; font-size: 0.78rem; color: var(--grey); margin-top: 16px; font-weight: 500; }
+
+.qf-success { text-align: center; padding: 30px 0; display: none; }
+.qf-success.show { display: block; }
+.qf-success .qs-ico { font-size: 3rem; margin-bottom: 14px; }
+.qf-success h4 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; color: var(--pine-green); }
+.qf-success p { color: var(--grey); font-size: 0.95rem; line-height: 1.6; }
+
+/* ============ FOOTER ============ */
+footer { background: #132418; color: rgba(255,255,255,0.6); padding: 80px 5% 30px; border-top: 1px solid rgba(255,255,255,0.1); }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto; padding-bottom: 50px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.footer-grid h4 { color: #fff; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; font-weight: 800; }
+.footer-grid li { margin-bottom: 12px; font-size: 0.9rem; }
+.footer-grid a { transition: var(--transition); }
+.footer-grid a:hover { color: var(--sand-gold); padding-left: 2px; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+
+/* ============ WHATSAPP FLOAT + STICKY CALL ============ */
+.wa-float { position: fixed; bottom: 26px; right: 26px; z-index: 300; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(37,211,102,0.35); transition: var(--transition); }
+.wa-float:hover { transform: scale(1.08) translateY(-3px); background: #20BA5A; }
+.wa-float svg { width: 30px; height: 30px; color: #fff; }
+.sticky-call { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 290; background: #fff; padding: 14px 20px; box-shadow: 0 -8px 24px rgba(42,75,53,0.08); border-top: 1px solid var(--line); }
+.sticky-call a { background: var(--pine-green); color: #fff; padding: 15px 0; width: 100%; text-align: center; border-radius: 4px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 15px rgba(42,75,53,0.25); font-size: 0.92rem; }
+
+/* ============ RESPONSIVE MEDIA QUERIES ============ */
+@media (max-width: 960px) {
+  .topbar { display: none; }
+  nav { display: none; }
+  .nav-toggle { display: block; }
+  .hero-inner { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+  .hero h1 { margin: 0 auto 20px; }
+  .hero-sub { margin: 0 auto 36px; }
+  .hero-actions { justify-content: center; }
+  .hero-image-box { order: -1; aspect-ratio: 16/10; }
+  .comp-layout { grid-template-columns: 1fr; gap: 36px; }
+  .comp-badge-card { order: -1; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .materials-grid { grid-template-columns: 1fr; }
+  .estimator-grid { grid-template-columns: 1fr; gap: 36px; }
+  .estimator-output { position: static; }
+  .test-grid { grid-template-columns: 1fr; }
+  .quote-grid { grid-template-columns: 1fr; gap: 36px; }
+  .btn-header { display: none; }
+  .sticky-call { display: flex; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  body { padding-bottom: 70px; }
+}
+
+@media (max-width: 600px) {
+  section { padding: 70px 6%; }
+  .qf-row { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .estimator-actions { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <span>📍 Harare, Zimbabwe (Tax Compliant &amp; Registered Partner)</span>
+    <span>⏰ Mon - Fri: 8am - 5pm, Sat: 8am - 1pm</span>
+  </div>
+  <a href="tel:+263771260996">📞 +263 77 126 0996</a>
+</div>
+
+<!-- STICKY HEADER -->
+<header id="siteHeader">
+  <a href="#" class="logo">
+    <div class="logo-vector">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M48 20 L20 60 H40 L15 90 H48 Z" fill="#2A4B35"/>
+        <path d="M48 20 L76 60 H56 L81 90 H48 Z" fill="#B8966E"/>
+        <path d="M45 90 H51 V102 H45 Z" fill="#B8966E"/>
+        <circle cx="30" cy="110" r="5" fill="#2A4B35"/>
+        <circle cx="48" cy="112" r="5" fill="#B8966E"/>
+        <circle cx="66" cy="110" r="5" fill="#B8966E"/>
+        <path d="M48 102 L30 110" stroke="#2A4B35" stroke-width="3"/>
+        <path d="M48 102 L48 112" stroke="#B8966E" stroke-width="3"/>
+        <path d="M48 102 L66 110" stroke="#B8966E" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <div class="logo-title">EMMETT <span>WORKS</span></div>
+      <div class="logo-tagline">Construction &amp; Machinery Hire</div>
+    </div>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#services">Specialties</a></li>
+      <li><a href="#materials">Our Materials</a></li>
+      <li><a href="#compliance">Our Sourcing</a></li>
+      <li><a href="#estimator">Logistics Planner</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <div class="header-actions">
+    <a href="#quote" class="btn-header">Request Quote</a>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </div>
+</header>
+
+<!-- MOBILE NAVIGATION DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Specialties</a>
+  <a href="#materials">Our Materials</a>
+  <a href="#compliance">Our Sourcing</a>
+  <a href="#estimator">Logistics Planner</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#faq">FAQ Support</a>
+  <a href="#quote" class="btn-header" style="text-align:center;margin-top:14px; display: block;">Request Quote</a>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="pulse-dot"></span>Direct Material Supply Dispatch</div>
+      <h1>Heavy machinery and civil materials, <span class="accent">without delay.</span></h1>
+      <p class="hero-sub">Emmett Works Construction is Zimbabwe's trusted partner for heavy machinery hire and premium building material supply. We dispatch tipper trucks, TLBs, quarry aggregates, and clean river sand straight to your build coordinates.</p>
+      <div class="hero-actions">
+        <a href="#estimator" class="btn-primary">Calculate Material Load →</a>
+        <a href="https://wa.me/263771260996?text=Hi%20Emmett%20Works%20Construction,%20I'm%20requesting%20rates%20for%20heavy%20machinery%20hire%20and%20civil%20supplies." class="btn-outline" target="_blank" rel="noopener">💬 WhatsApp Dispatch</a>
+      </div>
+    </div>
+    <div class="hero-image-box">
+      <!-- High-fidelity blueprint fallback vector is rendered dynamically inline if external image fails to connect -->
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" data-type="hero" onerror="fallbackMachineryBlueprint(this)" alt="Heavy earthmoving equipment operating on construction site">
+    </div>
+  </div>
+</section>
+
+<!-- HEAVY MACHINERY FLEET LIST -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">Heavy Equipment Hire</span>
+      <h2 class="section-title">Earthmoving Machinery <span class="accent">&amp; Fleet lease.</span></h2>
+      <p class="section-sub">We supply clean, certified, and fully fueled heavy equipment to construction sites with absolute technical reliability.</p>
+    </div>
+
+    <div class="fleet-grid">
+      <!-- TLBs -->
+      <div class="fleet-card reveal">
+        <div class="fleet-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="4" ry="4"/>
+            <path d="M2 10h20M12 2v20"/>
+          </svg>
+        </div>
+        <h3 class="fleet-title">Tractor-Loader-Backhoes (TLBs)</h3>
+        <p class="fleet-body">Highly versatile construction workhorses. Ideal for deep trenching, utility excavations, and light building material lifting.</p>
+        <div class="fleet-specs-box">
+          <span>Shift: 8 Hours Standard</span>
+          <span>Dry/Wet Lease Available</span>
+        </div>
+        <button onclick="autofillLogistics('TLBs / Tipper Trucks')" class="fleet-action">
+          Configure Sizing
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <!-- Tippers -->
+      <div class="fleet-card reveal">
+        <div class="fleet-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="4" ry="4"/>
+            <path d="M2 10h20M12 2v20"/>
+          </svg>
+        </div>
+        <h3 class="fleet-title">Heavy-Duty Tipper Trucks</h3>
+        <p class="fleet-body">Bulk payload movers available in 10m³ to 15m³ capacities. Perfect for sand hauling, rubble disposal, and aggregate transport.</p>
+        <div class="fleet-specs-box">
+          <span>Capacity: 10m³ - 15m³</span>
+          <span>Fast Turnaround Hauls</span>
+        </div>
+        <button onclick="autofillLogistics('Tippers')" class="fleet-action">
+          Configure Sizing
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <!-- Excavators -->
+      <div class="fleet-card reveal">
+        <div class="fleet-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="4" ry="4"/>
+            <path d="M2 10h20M12 2v20"/>
+          </svg>
+        </div>
+        <h3 class="fleet-title">Industrial Excavators</h3>
+        <p class="fleet-body">Heavy hydraulic earthmovers designed for large-scale civil works, deep foundation digging, and quarry rock handling.</p>
+        <div class="fleet-specs-box">
+          <span>Sizing: Heavy Tracked</span>
+          <span>Certified Operator Included</span>
+        </div>
+        <button onclick="autofillLogistics('Excavators')" class="fleet-action">
+          Configure Sizing
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIVIL MATERIALS SUPPLY GRID -->
+<section class="materials" id="materials">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">Top-Grade Aggregates</span>
+      <h2 class="section-title">Civil Construction <span class="accent">Material Sourcing.</span></h2>
+      <p class="section-sub">We supply and deliver bulk structural aggregates directly to your site, preventing project downtime.</p>
+    </div>
+
+    <div class="materials-grid">
+      <!-- River Sand -->
+      <div class="material-card reveal">
+        <div class="material-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="material-details">
+          <h4>Clean River Sand</h4>
+          <p>Sifted, zero-clay sand perfect for high-strength brick plastering, structural concrete casting, and durable rendering finishes.</p>
+        </div>
+      </div>
+
+      <!-- Quarry Stones -->
+      <div class="material-card reveal">
+        <div class="material-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="material-details">
+          <h4>Quarry Stones &amp; Aggregates</h4>
+          <p>Crushed granite aggregates, ¾ stones, and quarry dust formulated for driveway packing, concrete mixing, and structural road subgrades.</p>
+        </div>
+      </div>
+
+      <!-- Bricks & Pavers -->
+      <div class="material-card reveal">
+        <div class="material-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+        </div>
+        <div class="material-details">
+          <h4>Bricks &amp; Civil Pavers</h4>
+          <p>Premium cement common bricks, durable load-bearing clay bricks, and multi-colored inter-locking driveway pavers delivered securely.</p>
+        </div>
+      </div>
+
+      <!-- IBR Sheets -->
+      <div class="material-card reveal">
+        <div class="material-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+          </svg>
+        </div>
+        <div class="material-details">
+          <h4>IBR Roofing Sheets</h4>
+          <p>High-tensile, durable, rust-resistant IBR sheeting profiles fabricated to protect your residential and industrial roofs from Harare rains.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE MATERIAL VOLUME & PAYLOAD ESTIMATOR -->
+<section class="estimator" id="estimator">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">Interactive Sourcing Tool</span>
+      <h2 class="section-title">Calculate Sizing &amp; <span class="accent">Tipper Truckloads.</span></h2>
+      <p class="section-sub">Calculate payload dimensions. Select your construction material and enter the volume in cubic meters ($m^3$) to estimate the required truck capacities.</p>
+    </div>
+
+    <div class="estimator-grid reveal">
+      <div class="estimator-form">
+        <h3>Logistics Payload Estimator</h3>
+        <div class="estimator-sub">Define material class and total volume to construct your delivery brief.</div>
+
+        <div class="estimator-field">
+          <label for="estProduct">1. Selected Civil Material</label>
+          <select id="estProduct" class="est-select" onchange="runLogisticsSpecs()">
+            <option value="Clean River Sand">Clean River Sand (Concreting &amp; Plastering)</option>
+            <option value="Quarry Stones">Crushed Quarry Stones &amp; Aggregates</option>
+            <option value="Pavers &amp; Bricks">Cement Commons &amp; Driveway Pavers</option>
+            <option value="IBR Roofing Sheets">Durable IBR Roofing Sheets (Structural)</option>
+          </select>
+        </div>
+
+        <div class="est-row">
+          <div class="estimator-field">
+            <label for="estVolume">2. Required Volume (Cubic Meters - m³)</label>
+            <input type="number" id="estVolume" class="est-input" value="15" min="1" step="1" oninput="runLogisticsSpecs()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Spec Brief Output -->
+      <div class="estimator-output">
+        <h3>Estimated Dispatch Profile</h3>
+        <div class="estimator-stat">
+          <span class="estimator-label">Sourced Material:</span>
+          <span class="estimator-val" id="resProduct">Clean River Sand</span>
+        </div>
+        <div class="estimator-stat">
+          <span class="estimator-label">Estimated Weight:</span>
+          <span class="estimator-val" id="resWeight">24.0 Tonnes</span>
+        </div>
+        <div class="estimator-stat">
+          <span class="estimator-label">Tipper Truckloads (10m³):</span>
+          <span class="estimator-val" id="resTrucks" style="color: var(--sand-gold);">1.5 Truckloads</span>
+        </div>
+        
+        <div class="spec-brief-box" id="specBriefText">
+          Loading estimated material payload specifications based on civil bulk densities...
+        </div>
+
+        <div class="estimator-actions">
+          <button onclick="applySpecToForm()" class="btn-primary" style="background: var(--sand-gold); color: #fff; font-size: 0.88rem;">Add to Form</button>
+          <button onclick="sendSpecWhatsApp()" class="btn-outline" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); font-size: 0.88rem;">WhatsApp Dispatch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE REGISTRATION & COMPLIANCE SECTION -->
+<section class="compliance" id="compliance">
+  <div class="section-inner comp-layout">
+    <div class="reveal">
+      <span class="section-tag">ZIMRA Registered &amp; Compliant</span>
+      <h2 class="section-title">Reliable, affordable, <span class="accent">sustainable.</span></h2>
+      <p class="section-desc">We keep your project timelines moving seamlessly. Emmett Works Construction supplies top-grade aggregates and modern earthmoving equipment directly to your site. No logistical bottlenecking, no hidden hire fees, and completely compliant with municipal tax regulations.</p>
+      
+      <ul class="compliance-perks">
+        <li class="perk-item">
+          <svg class="perk-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="perk-title">100% Tax Compliant Operations</div>
+            <div class="perk-desc">A fully registered company supporting both private builds and large public municipal infrastructure contracts.</div>
+          </div>
+        </li>
+        <li class="perk-item">
+          <svg class="perk-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <div>
+            <div class="perk-title">Site Clearance &amp; Rubble Hauling</div>
+            <div class="perk-desc">Bespoke site prep services, heavy waste clearance, and clean aggregate leveling.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Accordion Standards Selector Widget -->
+    <div class="comp-badge-card reveal">
+      <div class="comp-header">Corporate Profile Verifications</div>
+      <ul class="comp-list">
+        <li class="comp-item">
+          <div class="comp-icon-indicator"></div>
+          <div class="comp-text-block">
+            <h5>Registered Joint Venture</h5>
+            <p>Formally registered private limited company supporting corporate infrastructure.</p>
+          </div>
+        </li>
+        <li class="comp-item">
+          <div class="comp-icon-indicator"></div>
+          <div class="comp-text-block">
+            <h5>ZIMRA Tax Compliant</h5>
+            <p>Strictly compliant with ZIMRA standards, providing valid tax invoices for institutional audits.</p>
+          </div>
+        </li>
+        <li class="comp-item">
+          <div class="comp-icon-indicator"></div>
+          <div class="comp-text-block">
+            <h5>Safety Certified Fleet</h5>
+            <p>Our earthmoving equipment undergoes routine preventative load testing to prevent on-site accidents.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag"> Harare Projects</span>
+      <h2 class="section-title">What our developers say</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Emmett Works delivered 15 cubic meters of clean plastering river sand directly to our site. Accurate sizing, very competitive rates, and completely on schedule."</p>
+        <div class="test-name">— T. Mukarati, Contractor</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Our construction firm leased two tipper trucks and a TLB for road excavation. Prompt deliveries, fully fueled equipment, and excellent operator communication."</p>
+        <div class="test-name">— Operations Manager, Civil Contracting</div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Their team cleared construction rubble from our site in Mount Pleasant within hours. Clean site, highly recommended."</p>
+        <div class="test-name">— Mrs. F. Gumbo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="section-tag">FAQ Center</span>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q"><span>Do you supply materials outside Harare?</span><span class="faq-plus">+</span></div>
+        <div class="faq-a"><p>Yes, while our primary consolidation yard is centered in Harare, our tippers and aggregates delivery services comfortably supply projects throughout Matabeleland and regional Zimbabwean centers on agreed logistical rates.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q"><span>What is your minimum hire period for TLBs and excavators?</span><span class="faq-plus">+</span></div>
+        <div class="faq-a"><p>Our standard heavy machinery rental can be secured for an 8-hour daily shift, with highly competitive tier rates available for weekly, bi-weekly, or monthly civil project contracts.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q"><span>Are your operations fully ZIMRA registered and compliant?</span><span class="faq-plus">+</span></div>
+        <div class="faq-a"><p>Yes. Emmett Works Construction is a registered business operating in full compliance with ZIMRA, ensuring all tax clearances and corporate invoicing standards are met.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTATION REQUEST SECTION -->
+<section class="quote" id="quote">
+  <div class="section-inner quote-grid">
+    <div class="reveal">
+      <span class="section-tag">Request Sourcing Dispatch</span>
+      <h2>Ready to order with <span class="accent">Emmett Works?</span></h2>
+      <p>Submit your material or machinery requirements below. Our dispatch desk will review your specifications and reach out via call or WhatsApp within 2 hours to finalize delivery timelines.</p>
+      <ul class="quote-perks">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> ZIMRA Compliant &amp; Fully Registered</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Direct On-Site Sourcing &amp; Rubble Hauling</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Hotline Sourcing Desk: +263 77 126 0996</li>
+      </ul>
+    </div>
+    
+    <form class="quote-form reveal" id="quoteForm" novalidate>
+      <h3>Request On-Site Dispatch</h3>
+      <div class="qf-sub">Describe your material list or select standard equipment hire options.</div>
+      <div class="qf-row">
+        <div class="qf-field" id="field-name">
+          <label>Full Name / Contractor Name *</label>
+          <input type="text" id="inpName" placeholder="Your name">
+          <div class="err-msg">Please enter your name</div>
+        </div>
+        <div class="qf-field" id="field-phone">
+          <label>WhatsApp Number *</label>
+          <input type="tel" id="inpPhone" placeholder="E.g., +263 77...">
+          <div class="err-msg">Please enter a valid phone number</div>
+        </div>
+      </div>
+      <div class="qf-field" id="field-product">
+        <label>Primary Sourcing Track *</label>
+        <select id="inpProduct">
+          <option value="">Select sourcing category</option>
+          <option>Material Sourcing (Sand, Stones, IBR Sheets)</option>
+          <option>Heavy Machinery Hire (TLBs, Tippers)</option>
+          <option>Site Clearance &amp; Waste Hauling</option>
+        </select>
+        <div class="err-msg">Please select a service category</div>
+      </div>
+      <div class="qf-field">
+        <label>System Model &amp; Symptoms Description</label>
+        <textarea rows="3" id="inpMsg" placeholder="E.g., 15m³ of clean river sand and 100 roofing sheets delivered to Eastlea site, or hire of a TLB for 3 shifts..."></textarea>
+      </div>
+      <button type="submit" class="qf-submit">Submit Dispatch Request →</button>
+      
+      <div class="qf-success" id="qfSuccess">
+        <div class="qs-ico">✅</div>
+        <h4>Logistics Dispatch Initiated</h4>
+        <p>Your technical specs have been safely logged. Our Harare dispatch desk will review your cargo profile and contact you with estimated delivery timelines shortly.</p>
+      </div>
+      <div class="qf-note">Want to reach our logistics desk directly? Call +263 77 126 0996.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="color:#fff;font-family:var(--font-serif);font-weight:800;font-size:1.3rem;margin-bottom:14px;letter-spacing:-0.01em;">EMMETT <span style="color:var(--sand-gold);">WORKS</span></div>
+      <p style="font-size:0.86rem;line-height:1.6;max-width:280px;color:rgba(255,255,255,0.65);">Emmett Works Construction. Premium earthmoving equipment hire, river sand aggregates, durable IBR sheets, and professional site rubble clearance.</p>
+    </div>
+    <div>
+      <h4>Our Specialties</h4>
+      <ul style="list-style: none;">
+        <li><a href="#services" class="footer-link">Heavy Machinery Hire</a></li>
+        <li><a href="#services" class="footer-link">River Sand &amp; Stones</a></li>
+        <li><a href="#services" class="footer-link">IBR Roofing Sheets</a></li>
+        <li><a href="#services" class="footer-link">Rubble Site Clearance</a></li>
+        <li><a href="#services" class="footer-link">Tax Compliant Logistics</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Explore Pages</h4>
+      <ul style="list-style: none;">
+        <li><a href="#home" class="footer-link">Home Portal</a></li>
+        <li><a href="#materials" class="footer-link">Our Materials</a></li>
+        <li><a href="#compliance" class="footer-link">Our Sourcing</a></li>
+        <li><a href="#estimator" class="footer-link">Logistics Planner</a></li>
+        <li><a href="#testimonials" class="footer-link">Reviews</a></li>
+        <li><a href="#faq" class="footer-link">FAQ Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Harare Office Location</h4>
+      <ul style="list-style: none;">
+        <li style="color:#fff; font-weight:700;">Emmett Works Office</li>
+        <li>Harare, Zimbabwe (ZIMRA Registered)</li>
+        <li>+263 77 126 0996</li>
+        <li>emmettworks1@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Emmett Works Construction. All Rights Reserved.</span>
+    <span>Harare, Zimbabwe</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BADGE -->
+<a href="https://wa.me/263771260996" class="wa-float" aria-label="WhatsApp us" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 6.45 17.5 2 12.04 2ZM12.04 20.15C10.56 20.15 9.12 19.76 7.85 19.03L7.55 18.85L4.43 19.68L5.27 16.65L5.07 16.33C4.26 15 3.8 13.48 3.8 11.91C3.8 7.37 7.5 3.67 12.04 3.67C16.58 3.67 20.28 7.37 20.28 11.91C20.28 16.45 16.58 20.15 12.04 20.15Z"/></svg>
+</a>
+
+<!-- STICKY ACTION BUTTON FOR MOBILE -->
+<div class="sticky-call">
+  <a href="tel:+263771260996">📞 Call Logistics Desk: +263 77 126 0996</a>
+</div>
+
+<!-- JAVASCRIPT WIDGET LOGIC -->
+<script>
+// Sticky Header Scroll Event Listener
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+
+// Mobile Navigation Toggle Controller
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+navToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+// Scrollspy for active navigation state
+const navLinks = document.querySelectorAll('nav ul li a, .mobile-menu a');
+const sections = document.querySelectorAll('section');
+function scrollSpy() {
+  let currentScroll = window.scrollY + 120;
+  sections.forEach(sec => {
+    let offset = sec.offsetTop;
+    let height = sec.offsetHeight;
+    let id = sec.getAttribute('id');
+    if (currentScroll >= offset && currentScroll < offset + height) {
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + id) {
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+}
+window.addEventListener('scroll', scrollSpy);
+
+// Reveal elements on scrolling viewport
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Accordion Panel Toggle
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Interactive Sizing Estimator helper
+function autofillLogistics(serviceName) {
+  const selectElement = document.getElementById('estProduct');
+  if (serviceName.includes('Tippers')) {
+    selectElement.value = 'Material Delivery';
+    document.getElementById('estClass').value = 'Quarry Stones';
+  } else if (serviceName.includes('Machinery')) {
+    selectElement.value = 'Heavy Machinery Lease';
+    document.getElementById('estClass').value = 'Tippers / TLB Hire';
+  } else if (serviceName.includes('Excavators')) {
+    selectElement.value = 'Heavy Machinery Lease';
+    document.getElementById('estClass').value = 'Tippers / TLB Hire';
+  }
+  runLogisticsSpecs();
+  document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Fallback high-end vector CAD blueprints on image loading errors
+function fallbackMachineryBlueprint(img) {
+  img.onerror = null; // Prevent infinite loop
+  img.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none"><rect width="800" height="600" fill="%232A4B35"/><circle cx="400" cy="300" r="220" fill="%23B8966E" opacity="0.1"/><path d="M150 450 H450 L580 300 H650 V200 L400 80 L150 200 Z" stroke="%23FFFFFF" stroke-width="4" stroke-dasharray="10, 8"/><line x1="150" y1="300" x2="650" y2="300" stroke="%23FFFFFF" stroke-width="2"/><circle cx="400" cy="300" r="10" fill="%23B8966E"/><text x="240" y="520" fill="%23FFFFFF" font-family="monospace" font-size="20" font-weight="bold">EMMETT WORKS CIVIL SPECS</text></svg>`;
+}
+
+// Interactive Before/After Slide comparison
+function slideComparison(val) {
+  document.getElementById('renderedPanel').style.width = val + '%';
+}
+
+// Interactive Estimator Logic
+const estProduct = document.getElementById('estProduct');
+const estVolume = document.getElementById('estVolume');
+const estClass = document.getElementById('estClass');
+
+const resProduct = document.getElementById('resProduct');
+const resClass = document.getElementById('resClass');
+const resScale = document.getElementById('resScale');
+const resSLA = document.getElementById('resSLA');
+const specBriefBox = document.getElementById('specBriefText');
+
+// Material density constants (Tonnes per cubic meter)
+const densities = {
+  'Clean River Sand': 1.6,
+  'Quarry Stones': 1.5,
+  'Pavers &amp; Bricks': 1.9,
+  'IBR Roofing Sheets': 0.1
+};
+
+function runLogisticsSpecs() {
+  const prod = estProduct.value;
+  const item = estClass.value;
+  const vol = parseFloat(estVolume.value) || 0;
+
+  // Calculate estimated weight in Tonnes
+  const density = densities[item] || 1.5;
+  const estWeight = vol * density;
+
+  // Calculate required 10m³ tipper trucks
+  const trucksNeeded = Math.ceil(vol / 10);
+
+  let scaleText = 'Standard Load';
+  let logisticsText = '10m³ Tipper Truck';
+
+  if (prod.includes('Material')) {
+    if (vol >= 20) {
+      scaleText = `Large Bulk Delivery (${vol} m³)`;
+      logisticsText = '2x 10m³ Tipper Trucks';
+    } else {
+      scaleText = `Standard Material Delivery (${vol} m³)`;
+      logisticsText = '1x 10m³ Tipper Truck';
+    }
+  } else if (prod.includes('Machinery')) {
+    scaleText = `Heavy Machinery Hire (${vol} Hours)`;
+    logisticsText = 'Flatbed Hauler Dispatch';
+  } else {
+    scaleText = `Rubble Clearance Run (${vol} m³)`;
+    logisticsText = 'Tipper + Front-End Loader';
+  }
+
+  resProduct.textContent = prod;
+  resClass.textContent = item;
+  resScale.textContent = `${estWeight.toFixed(1)} Tonnes`;
+  resSLA.textContent = `${trucksNeeded} Tipper Truck(s)`;
+
+  // Formulate textual spec brief
+  specBriefBox.textContent = `Logistics Brief: Sourcing ${vol}m³ of [${item}] under ${prod} pathway. Estimated Payload Weight: ${estWeight.toFixed(1)} Tonnes | Requires: ${trucksNeeded} tipper trip(s) | Logistics Class: ${scaleText}. Ready for on-site dispatch.`;
+}
+
+// Map interactive spec variables directly to the quotation booking notes
+function applySpecToForm() {
+  const specText = specBriefBox.textContent;
+  const selectElement = document.getElementById('inpProduct');
+  
+  if (estProduct.value.includes('Material')) selectElement.value = 'Material Sourcing (Sand, Stones, IBR Sheets)';
+  if (estProduct.value.includes('Machinery')) selectElement.value = 'Heavy Machinery Hire (TLBs, Tippers)';
+  if (estProduct.value.includes('Clearance')) selectElement.value = 'Site Clearance &amp; Waste Hauling';
+
+  document.getElementById('inpMsg').value = `Hello Emmett Works,\n\nI would like to request an official on-site material delivery / machinery quote based on this specification brief:\n\n${specText}\n\nPlease check product availability and delivery timelines.`;
+  document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('inpMsg').focus();
+}
+
+// Map interactive spec directly to WhatsApp string
+function sendSpecWhatsApp() {
+  const specText = specBriefBox.textContent;
+  const rawString = `Hi Emmett Works,\n\nI want to inquire about a custom civil delivery/hire with this spec:\n\n${specText}`;
+  window.open(`https://wa.me/263771260996?text=${encodeURIComponent(rawString)}`, '_blank');
+}
+
+// Initial Run of Generator
+runLogisticsSpecs();
+
+// Clinical Form validation controller
+document.getElementById('quoteForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('inpName');
+  const phone = document.getElementById('inpPhone');
+  const product = document.getElementById('inpProduct');
+  let isValid = true;
+
+  document.getElementById('field-name').classList.toggle('invalid', name.value.trim().length < 2);
+  document.getElementById('field-phone').classList.toggle('invalid', phone.value.trim().length < 7);
+  document.getElementById('field-product').classList.toggle('invalid', product.value === '');
+
+  if (name.value.trim().length < 2) isValid = false;
+  if (phone.value.trim().length < 7) isValid = false;
+  if (product.value === '') isValid = false;
+
+  if (!isValid) return;
+
+  this.querySelectorAll('.qf-row, .qf-field, .qf-submit').forEach(el => el.style.display = 'none');
+  document.getElementById('qfSuccess').classList.add('show');
+});
+</script>
+
+</body>
+</html>
